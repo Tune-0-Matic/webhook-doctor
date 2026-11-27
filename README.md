@@ -21,7 +21,7 @@ cd webhook-doctor
 pip install -e ".[dev]"
 
 webhook-doctor demo                    # offline run over 4 bundled captures
-python -m src.cli demo --format md     # same, as a Markdown incident report
+python -m webhook_doctor.cli demo --format md  # same, as a Markdown incident report
 ```
 
 Real traffic:
@@ -32,7 +32,7 @@ webhook-doctor listen --port 8787 --save captures/
 
 # 2. Diagnose against a contract. The HMAC secret is read from the env var the contract names.
 export WEBHOOK_SECRET=...
-webhook-doctor diagnose --capture captures/ --contract demo/order_contract.json --format md > incident.md
+webhook-doctor diagnose --capture captures/ --contract webhook_doctor/demo/order_contract.json --format md > incident.md
 
 # 3. Replay against your handler with retries and exponential backoff
 webhook-doctor replay --capture captures/20261126T101500_ab12cd34ef56.json \
@@ -110,7 +110,7 @@ A contract is JSON with a JSON Schema subset for the body (`type`, `required`, `
 }
 ```
 
-See [demo/order_contract.json](demo/order_contract.json) for a full example. Secrets are only read from the environment, never from flags or files, so they stay out of shell history and reports.
+See [webhook_doctor/demo/order_contract.json](webhook_doctor/demo/order_contract.json) for a full example. Secrets are only read from the environment, never from flags or files, so they stay out of shell history and reports.
 
 ## Captures
 
@@ -145,4 +145,3 @@ CI runs the suite and the demo on Ubuntu and Windows with Python 3.11 and 3.12. 
 
 - Chunked request bodies are not read by the receiver.
 - `curl` reproducers use POSIX shell quoting and skip binary bodies.
-- `webhook-doctor demo` finds its data next to the source tree, so it needs a checkout or an editable install.

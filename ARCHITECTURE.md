@@ -25,9 +25,9 @@ flowchart LR
 
 ## Modules
 
-**`src/capture.py`** turns an HTTP request into a capture dict. Sensitive headers are masked in `redact_headers` before `save_capture` writes anything. The raw body is kept as text, or base64 when it is not UTF-8, because HMAC checks and replays need the exact bytes. `raw_body` is the one place that turns a capture back into bytes. The receiver is a `ThreadingHTTPServer` that answers every method with 200 and caps bodies at 10 MB.
+**`webhook_doctor/capture.py`** turns an HTTP request into a capture dict. Sensitive headers are masked in `redact_headers` before `save_capture` writes anything. The raw body is kept as text, or base64 when it is not UTF-8, because HMAC checks and replays need the exact bytes. `raw_body` is the one place that turns a capture back into bytes. The receiver is a `ThreadingHTTPServer` that answers every method with 200 and caps bodies at 10 MB.
 
-**`src/differ.py`** returns a list of `Finding(severity, kind, path, message)`. It has four independent checks:
+**`webhook_doctor/differ.py`** returns a list of `Finding(severity, kind, path, message)`. It has four independent checks:
 
 - `check_schema` walks the body and the contract's JSON Schema subset together and builds paths such as `$.data.order.line_items[1].sku`. It stops at the first type mismatch on a node, so a `null` object is reported once rather than once per missing child.
 - `check_headers` does case-insensitive presence checks.
@@ -36,11 +36,11 @@ flowchart LR
 
 `diagnose` runs all four and sorts the findings by a fixed priority. Signature and header problems come first because they usually explain the rest.
 
-**`src/replay.py`** builds the outgoing request: captured headers without hop-by-hop or redacted ones, then `--header` overrides. It sends with retries. `send` and `sleep` are injected, so tests run the backoff logic without a network or a clock. `send_http` never raises for network problems. It returns them as a response with `status: None` and an `error`, the same shape `differ.check_response` reads.
+**`webhook_doctor/replay.py`** builds the outgoing request: captured headers without hop-by-hop or redacted ones, then `--header` overrides. It sends with retries. `send` and `sleep` are injected, so tests run the backoff logic without a network or a clock. `send_http` never raises for network problems. It returns them as a response with `status: None` and an `error`, the same shape `differ.check_response` reads.
 
-**`src/reporter.py`** renders. Colour is applied after padding, so the ANSI codes don't break column alignment. The Markdown output escapes `|` in table cells. `curl_command` quotes every argument with `shlex.quote`, and a test round-trips it through `shlex.split`.
+**`webhook_doctor/reporter.py`** renders. Colour is applied after padding, so the ANSI codes don't break column alignment. The Markdown output escapes `|` in table cells. `curl_command` quotes every argument with `shlex.quote`, and a test round-trips it through `shlex.split`.
 
-**`src/cli.py`** handles argparse and exit codes. It turns `OSError` and `ValueError` (which includes invalid JSON) into exit code 2. The HMAC secret comes from the environment variable named by the contract's `signature.secret_env`. `demo` uses a public test key that the bundled captures were signed with, and it fails if the healthy capture stops passing or a broken one stops failing.
+**`webhook_doctor/cli.py`** handles argparse and exit codes. It turns `OSError` and `ValueError` (which includes invalid JSON) into exit code 2. The HMAC secret comes from the environment variable named by the contract's `signature.secret_env`. `demo` uses a public test key that the bundled captures were signed with, and it fails if the healthy capture stops passing or a broken one stops failing.
 
 ## Design choices
 

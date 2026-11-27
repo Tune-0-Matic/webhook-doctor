@@ -1,8 +1,8 @@
 import shlex
 
-from src.capture import REDACTED
-from src.differ import diagnose
-from src.reporter import body_diff, curl_command, render_diagnosis, render_replay
+from webhook_doctor.capture import REDACTED
+from webhook_doctor.differ import diagnose
+from webhook_doctor.reporter import body_diff, curl_command, render_diagnosis, render_replay
 
 from .conftest import SECRET, make_capture
 

@@ -2,7 +2,7 @@ import base64
 
 import pytest
 
-from src.differ import check_response, check_schema, check_signature, diagnose, expected_signature
+from webhook_doctor.differ import check_response, check_schema, check_signature, diagnose, expected_signature
 
 from .conftest import SECRET, make_capture
 

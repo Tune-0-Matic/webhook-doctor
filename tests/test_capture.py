@@ -2,7 +2,7 @@ import json
 import threading
 import urllib.request
 
-from src.capture import REDACTED, build_capture, make_server, raw_body, redact_headers
+from webhook_doctor.capture import REDACTED, build_capture, make_server, raw_body, redact_headers
 
 
 def test_redacts_sensitive_headers_case_insensitively():

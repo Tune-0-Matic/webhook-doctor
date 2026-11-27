@@ -93,7 +93,7 @@ def make_handler(save_dir, log=print):
                 return self._reply(400, {"error": "bad Content-Length"})
             if length < 0 or length > MAX_BODY_BYTES:
                 return self._reply(413, {"error": "body too large"})
-            # shortcut: chunked request bodies are not read, add a chunked reader if a sender needs it
+            # Chunked request bodies are not supported (see README, Limits).
             body = self.rfile.read(length) if length else b""
             capture = build_capture(self.command, self.path, dict(self.headers.items()), body)
             path = save_capture(capture, save_dir)

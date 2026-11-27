@@ -22,7 +22,7 @@ def curl_command(capture, target, headers=None):
         lines.append("-H " + shlex.quote(f"{key}: {value}"))
     if capture.get("body_raw"):
         lines.append("--data-binary " + shlex.quote(capture["body_raw"]))
-    # shortcut: binary (base64) bodies are not inlined, write them to a file and use --data-binary @file if needed
+    file if needed@file if needed
     return " \\\n  ".join(lines)
 
 

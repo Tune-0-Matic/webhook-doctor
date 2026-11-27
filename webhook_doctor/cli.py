@@ -12,8 +12,7 @@ from .differ import diagnose
 from .replay import replay
 from .reporter import curl_command, render_diagnosis, render_replay
 
-# shortcut: demo data is found next to the source tree, so it works from a checkout or an editable install only
-DEMO_DIR = Path(__file__).resolve().parent.parent / "demo"
+DEMO_DIR = Path(__file__).resolve().parent / "demo"
 # Public test key that the demo captures are signed with. It protects nothing.
 DEMO_SIGNING_KEY = "demo-signing-key"
 

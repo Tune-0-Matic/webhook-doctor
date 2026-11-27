@@ -14,10 +14,13 @@ dependencies = []
 dev = ["pytest>=7.4"]
 
 [project.scripts]
-webhook-doctor = "src.cli:main"
+webhook-doctor = "webhook_doctor.cli:main"
 
 [tool.setuptools]
-packages = ["src"]
+packages = ["webhook_doctor"]
+
+[tool.setuptools.package-data]
+webhook_doctor = ["demo/*.json", "demo/captures/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

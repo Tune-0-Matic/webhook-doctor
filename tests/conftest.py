@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from src.differ import expected_signature
+from webhook_doctor.differ import expected_signature
 
 SECRET = "test-secret"
 

@@ -2,7 +2,7 @@ import shutil
 
 import pytest
 
-from src.cli import DEMO_DIR, main
+from webhook_doctor.cli import DEMO_DIR, main
 
 CONTRACT = str(DEMO_DIR / "order_contract.json")
 CAPTURES = DEMO_DIR / "captures"
@@ -93,6 +93,6 @@ def test_demo_self_check_fails_if_detection_breaks(tmp_path, monkeypatch, capsys
     shutil.copytree(DEMO_DIR, demo)
     broken = demo / "captures" / "02_type_drift.json"
     shutil.copy(demo / "captures" / "01_healthy.json", broken)
-    monkeypatch.setattr("src.cli.DEMO_DIR", demo)
+    monkeypatch.setattr("webhook_doctor.cli.DEMO_DIR", demo)
     assert main(["demo"]) == 1
     assert "self-check failed for 02_type_drift.json" in capsys.readouterr().err

@@ -2,8 +2,8 @@ import threading
 
 import pytest
 
-from src.capture import REDACTED, make_server
-from src.replay import replay, request_headers, retry_delay
+from webhook_doctor.capture import REDACTED, make_server
+from webhook_doctor.replay import replay, request_headers, retry_delay
 
 from .conftest import make_capture
 
