@@ -1,0 +1,56 @@
+{
+  "id": "whk_7f3a91c5",
+  "captured_at": "2026-11-26T10:04:00.000+00:00",
+  "method": "POST",
+  "path": "/webhook",
+  "query": {},
+  "headers": {
+    "Host": "localhost:8787",
+    "User-Agent": "ShopHooks/2.4",
+    "Content-Type": "application/json",
+    "Content-Length": "296",
+    "X-Webhook-Id": "whk_7f3a91c5",
+    "X-Webhook-Signature": "sha256=89c366fc08b6485e72b8a0b984ab89c7a363d756d70d2dc4e694fdeefcd3183a"
+  },
+  "auth_headers_present": {
+    "authorization": false,
+    "x-api-key": false,
+    "cookie": false
+  },
+  "body": {
+    "id": "evt_8KZ2Q4",
+    "type": "order.paid",
+    "created": 1764151200,
+    "data": {
+      "order": {
+        "id": "ord_10482",
+        "total_cents": 4599,
+        "currency": "usd",
+        "discount_code": null,
+        "customer": null,
+        "line_items": [
+          {
+            "sku": "TEE-BLK-M",
+            "quantity": 1,
+            "unit_price_cents": 2599
+          },
+          {
+            "sku": "MUG-WHT",
+            "quantity": 2,
+            "unit_price_cents": 1000
+          }
+        ]
+      }
+    }
+  },
+  "body_raw": "{\"id\":\"evt_8KZ2Q4\",\"type\":\"order.paid\",\"created\":1764151200,\"data\":{\"order\":{\"id\":\"ord_10482\",\"total_cents\":4599,\"currency\":\"usd\",\"discount_code\":null,\"customer\":null,\"line_items\":[{\"sku\":\"TEE-BLK-M\",\"quantity\":1,\"unit_price_cents\":2599},{\"sku\":\"MUG-WHT\",\"quantity\":2,\"unit_price_cents\":1000}]}}}",
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "TypeError: Cannot read properties of null (reading 'email')",
+    "latency_ms": 4210,
+    "error": null
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "order.paid v2",
+  "headers": {
+    "required": ["Content-Type", "X-Webhook-Id"]
+  },
+  "signature": {
+    "header": "X-Webhook-Signature",
+    "prefix": "sha256=",
+    "encoding": "hex",
+    "secret_env": "WEBHOOK_SECRET"
+  },
+  "max_latency_ms": 3000,
+  "body": {
+    "type": "object",
+    "required": ["id", "type", "created", "data"],
+    "properties": {
+      "id": {"type": "string"},
+      "type": {"type": "string"},
+      "created": {"type": "integer"},
+      "data": {
+        "type": "object",
+        "required": ["order"],
+        "properties": {
+          "order": {
+            "type": "object",
+            "required": ["id", "total_cents", "currency", "customer", "line_items"],
+            "properties": {
+              "id": {"type": "string"},
+              "total_cents": {"type": "integer"},
+              "currency": {"type": "string"},
+              "discount_code": {"type": ["string", "null"]},
+              "customer": {
+                "type": "object",
+                "required": ["id", "email"],
+                "properties": {
+                  "id": {"type": "string"},
+                  "email": {"type": "string"}
+                }
+              },
+              "line_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["sku", "quantity", "unit_price_cents"],
+                  "properties": {
+                    "sku": {"type": "string"},
+                    "quantity": {"type": "integer"},
+                    "unit_price_cents": {"type": "integer"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
